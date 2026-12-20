@@ -9,7 +9,7 @@
 
 ## Table of contents
 
-- [Installation](#installation)
+- [Installations](#installation)
 - [Features](#features)
 - [Docs \& Community](#docs--community)
 - [Quick Start](#quick-start)
