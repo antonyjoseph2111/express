@@ -9,8 +9,6 @@ on:
       - '4.x'
       - '5.x'
       - '5.0'
-    paths-ignore:
-      - '*.md'
   pull_request:
   workflow_dispatch:
 
@@ -123,6 +121,7 @@ jobs:
           args: >
             -Dsonar.organization=${{ steps.auth.outputs.organization }}
             -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
+            -Dsonar.tests=test
             -Dsonar.javascript.lcov.reportPaths=lcov.info
 
       - name: Upload coverage report
