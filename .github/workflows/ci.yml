@@ -16,7 +16,6 @@ on:
 
 permissions:
   contents: read
-  checks: write
 
 concurrency:
   group: "${{ github.workflow }} ✨ ${{ github.event.pull_request.head.label || github.head_ref || github.ref }}"
@@ -116,10 +115,10 @@ jobs:
 
       - name: Authenticate with SonarQube Cloud
         id: auth
-        uses: SonarSource/sonarqube-auth-action@v1
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad
 
       - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
         with:
           args: >
             -Dsonar.organization=${{ steps.auth.outputs.organization }}
